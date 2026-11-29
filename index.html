@@ -1661,6 +1661,16 @@ function diagEnviarLead(lead) {
   dados.acao_url = ehEmail ? "mailto:" + lead.contato : dados.link_whatsapp;
   dados.acao_texto = ehEmail ? "Responder por e-mail" : "Chamar no WhatsApp";
   try { fetch(LEAD_WEBHOOK, { method: "POST", mode: "no-cors", keepalive: true, body: new URLSearchParams(dados) }).catch(() => {}); } catch (_) {}
+  // cópia de segurança no Supabase: o lead fica guardado mesmo se o Make estiver parado
+  try {
+    let sessao_id = null, visitante_id = null;
+    try { sessao_id = sessionStorage.getItem("sky_sessao"); visitante_id = localStorage.getItem("sky_visitante") || sessionStorage.getItem("sky_visitante_tmp"); } catch (_) {}
+    fetch("/api/lead", { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain" }, body: JSON.stringify({
+      sessao_id, visitante_id, nome: lead.nome, empresa: lead.empresa, contato: lead.contato, link_acao: dados.acao_url,
+      setor: dados.setor, dor: dados.dor, equipe: dados.equipe, prazo: dados.prazo, horas_semana: dados.horas_semana,
+      preferencia: dados.preferencia, solucao: dados.solucao, case_nome: dados.case, destino: lead.destino,
+      pagina: location.pathname + location.search, enviado_make: true }) }).catch(() => {});
+  } catch (_) {}
 }
 document.addEventListener("click", e => { const c = e.target.closest("[data-cta]"); if (c) track("cta_" + c.dataset.cta); });
 document.querySelector(".diag-alt a")?.addEventListener("click", () => track("whats_direto"));
