@@ -354,7 +354,7 @@
   }
 
   /* ── estado e painel ── */
-  let T = null, COLS = [], ESC = null, ORIGEM = "";
+  let T = null, COLS = [], ESC = null, ORIGEM = "", RESUMO = "";
   const ICONE = { numero: "🔢", data: "📅", categoria: "🏷️", texto: "🔤", id: "🆔" };
   const NOME_TIPO = { numero: "número", data: "data", categoria: "categoria", texto: "texto", id: "código" };
 
@@ -446,6 +446,14 @@
     // seletores
     const opt = (lista, sel, vaziaTxt) => `<option value="-1">${vaziaTxt}</option>` + lista.map(c => `<option value="${c.i}"${c.i === sel ? " selected" : ""}>${esc(c.nome)}</option>`).join("");
     const nota = Q.nota, corNota = nota >= 80 ? "ok" : nota >= 55 ? "medio" : "ruim";
+    // ponte para a conversa: só o resumo que a pessoa vê na tela, nunca os dados da planilha
+    const nProb = Q.alertas.length, nGraf = grupos.length;
+    RESUMO = `nota de qualidade ${nota}/100, ${nProb} ${nProb === 1 ? "ponto" : "pontos"} de atenção` +
+      (nGraf ? `, ${nGraf} ${nGraf === 1 ? "valor escrito" : "valores escritos"} de jeitos diferentes` : "") + `, ${nf(T.dados.length)} linhas analisadas`;
+    const titPonte = nProb ? `Encontrei ${nProb} ${nProb === 1 ? "ponto" : "pontos"} de atenção na sua base.` : "Sua base está em boa forma.";
+    const zap = `https://wa.me/5511977019335?text=${encodeURIComponent(`Olá, Rodrigo! Fiz o Raio-X no seu site. Resultado: ${RESUMO}. Quero conversar sobre transformar isso num painel atualizado sozinho.`)}`;
+    const botoesPonte = `<button type="button" class="btn btn-primary" data-rx="cta">Diagnóstico de 1 minuto →</button>
+        <a class="btn btn-whats rx-zap" href="${zap}" target="_blank" rel="noopener" data-rx-zap>Falar no WhatsApp</a>`;
 
     q("#rxPainel").innerHTML = `
       <div class="rx-topo">
@@ -465,6 +473,10 @@
         <div><small>${dat ? "Período" : met ? "Maior valor" : "Células vazias"}</small><b class="${dat ? "rx-peq" : ""}">${dat ? esc(periodo || "—") : met ? esc(fmt(maior)) : nf(COLS.reduce((s, c) => s + c.vazios, 0))}</b></div>
         <div><small>${varMes ? `Último mês (${esc(ultM.rot)})` : "Qualidade dos dados"}</small>${varMes ? `<div class="rx-vars">${varMes}</div>` : `<b class="rx-nota-${corNota}">${nota}/100</b>`}</div>
       </div>
+      <div class="rx-ponte rx-ponte-mini">
+        <span><strong>${titPonte}</strong> Quer que isso vire um painel atualizado sozinho?</span>
+        <span class="rx-ponte-btns">${botoesPonte}</span>
+      </div>
       <div class="rx-grid">
         <div class="rx-card rx-largo"><h4>${dat ? `${esc(met ? met.nome : "Linhas")} por mês` : "Evolução no tempo"}</h4>${dat ? graficoMeses(meses, dinheiro) : `<p class="rx-vazio">Não encontrei uma coluna de data. Com ela, o painel mostra a evolução mês a mês.</p>`}</div>
         <div class="rx-card"><h4>${cat ? `Ranking por ${esc(cat.nome)}` : "Ranking"}${rankPad ? ` <span class="rx-nota rx-nota-ok" title="Grafias diferentes do mesmo valor foram somadas juntas">grafias padronizadas</span>` : ""}</h4>${rank || `<p class="rx-vazio">Não encontrei uma coluna de categorias (produto, região, cliente…). Com ela, o painel mostra o ranking.</p>`}</div>
@@ -482,10 +494,10 @@
         ${corrigido}
         ${antesDepois({ met, cat, dat, dinheiro, valorLinha })}
       </div>
-      <div class="rx-cta">
-        <div><strong>Gostou do Raio-X? Imagine isso com os seus sistemas, atualizado sozinho.</strong>
-        <span>Eu transformo planilhas e bases como essa em painéis automáticos, com os dados tratados e os indicadores certos para cada área.</span></div>
-        <button type="button" class="btn btn-primary" data-rx="cta">Quero esse painel completo →</button>
+      <div class="rx-cta rx-ponte">
+        <div><strong>${titPonte} Quer que isso vire um painel atualizado sozinho?</strong>
+        <span>Eu ligo bases como essa aos seus sistemas, trato os dados e entrego o painel com os indicadores certos para cada área. O diagnóstico já começa com o resultado do seu Raio-X.</span></div>
+        <div class="rx-ponte-btns">${botoesPonte}</div>
       </div>`;
     q("#rxPainel").hidden = false;
     q("#rxEntrada").hidden = true;
@@ -721,13 +733,14 @@
   ["dragleave", "drop"].forEach(t => entrada.addEventListener(t, e => { e.preventDefault(); entrada.classList.remove("rx-sobre"); }));
   entrada.addEventListener("drop", e => processar(e.dataTransfer.files[0]));
   raiz.addEventListener("click", e => {
+    if (e.target.closest("[data-rx-zap]")) evento("raiox_whats");
     const b = e.target.closest("[data-rx]"); if (!b) return;
     const a = b.dataset.rx;
     if (a === "exemplo") { analisar(exemplo(), "vendas_exemplo.xlsx (dados fictícios)"); evento("raiox_exemplo"); raiz.scrollIntoView({ behavior: "smooth", block: "start" }); }
     if (a === "dash") baixarDash(b);
     if (a === "base") baixarBase();
     if (a === "novo") { T = null; q("#rxPainel").hidden = true; q("#rxPainel").innerHTML = ""; entrada.hidden = false; aviso(""); }
-    if (a === "cta") { evento("raiox_cta"); if (typeof window.diagIniciar === "function") window.diagIniciar({ dor: "dashboards", origem: "raio-x" }); else location.hash = "#contato"; }
+    if (a === "cta") { evento("raiox_cta"); if (typeof window.diagIniciar === "function") window.diagIniciar({ dor: "dados", origem: "raio-x", resumo: RESUMO }); else location.hash = "#contato"; }
   });
   // barra do antes e depois: arrastar com mouse ou dedo, ou usar o teclado
   const adPos = (box, p) => { p = Math.max(0, Math.min(100, p)); box.style.setProperty("--p", p + "%"); const r = box.querySelector(".rx-ad-range"); if (r) r.value = p; };
