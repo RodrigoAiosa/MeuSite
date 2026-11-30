@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-11-23",
+  "atualizado_em": "2026-11-30",
   "fonte": "https://www.linkedin.com/in/rodrigoaiosa/details/featured/",
   "posts": [
     {
@@ -9,8 +9,8 @@
       "title": "🪄Parei de atualizar painel na mão: o Python faz isso sozinho a cada 2 dias.",
       "text": "Eu tinha um painel no Power BI com as reclamações da Anatel. Toda vez que saíam dados novos, era a mesma rotina: baixar, atualizar, conferir, republicar. \n\nE bastava esquecer uma etapa para o painel ficar desatualizado sem ninguém perceber.\n\nEntão refiz o fluxo em Python, e agora ele roda sozinho:\n🔄 A cada 2 dias, o GitHub Actions baixa a base da Anatel (2,4 GB, mais de 12 milhões de linhas)\n⚡ O DuckDB agrega tudo em cerca de 20 segundos\n🚀 A Vercel publica o painel atualizado automaticamente\n🕒 O rodapé mostra a data dos dados e a data da última verificação\nO que mudou na prática:\n✅ Ninguém precisa lembrar de atualizar\n✅ Cada atualização fica registrada no GitHub, com histórico e possibilidade de voltar atrás\n✅ As regras de cálculo ficam no código, versionadas e fáceis de auditar\n✅ Qualquer pessoa abre o painel por um link, sem licença nem login\n✅ O visual é meu: tooltips, mapa por UF e abas no estilo Power BI\n\nO Power BI continua sendo ótimo para explorar dados rápido, sem programar. Mas para dados públicos que mudam toda hora e precisam estar sempre em dia, automatizar custa um pouco mais no começo e quase nada depois.\n\nPainel no ar: https://lnkd.in/gX25VQDT\nVocê ainda atualiza seus painéis na mão? Me conta nos comentários. 👇\n#Python #PowerBI #DadosAbertos #Automação #GitHubActions #DuckDB #Vercel #DataAnalytics",
       "image": "assets/linkedin/7530604569333039104.jpg",
-      "likes": 0,
-      "comments": 0,
+      "likes": 3,
+      "comments": 2,
       "ordem": 1
     },
     {
