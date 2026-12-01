@@ -703,11 +703,33 @@ footer { border-top: 1px solid rgba(255,255,255,0.06); padding: 30px 0 90px; tex
   body.barra-on .promo { bottom: 78px; }
   body.barra-on footer { padding-bottom: 90px; }
 }
-.saida { position: fixed; left: 50%; top: 84px; transform: translateX(-50%); z-index: 10000; width: min(460px, calc(100vw - 32px)); padding: 20px 22px; border-radius: 16px; background: #0b1628; border: 1px solid rgba(0,180,216,0.45); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
-.saida strong { display: block; color: #e8f4ff; font-size: 1.05rem; margin: 0 24px 6px 0; }
-.saida p { color: var(--muted); font-size: 0.92rem; margin: 0 0 14px; }
-.saida-btns { display: flex; gap: 10px; flex-wrap: wrap; }
-.saida-x { position: absolute; top: 8px; right: 10px; background: none; border: 0; color: var(--muted); font-size: 1.5rem; cursor: pointer; line-height: 1; padding: 4px 8px; }
+.saida-fundo { position: fixed; inset: 0; z-index: 9999; background: rgba(2,6,14,0.66); backdrop-filter: blur(3px); }
+.saida { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 10000; width: min(500px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; padding: 30px 30px 18px; border-radius: 20px; background: linear-gradient(180deg, #0f1d33, #0a1426); border: 1px solid rgba(0,180,216,0.5); box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 6px rgba(0,180,216,0.08); text-align: center; }
+.saida:not([hidden]) { animation: saidaEntra .22s ease-out; }
+@keyframes saidaEntra { from { opacity: 0; transform: translate(-50%, -46%) scale(.97); } }
+.saida-selo { display: inline-block; padding: 5px 12px; border-radius: 99px; background: rgba(0,180,216,0.14); color: var(--accent); font-size: 0.8rem; font-weight: 700; letter-spacing: .3px; margin-bottom: 12px; }
+.saida strong#saidaT { display: block; color: #fff; font-size: 1.5rem; line-height: 1.2; margin: 0 8px 10px; }
+.saida p { color: #b8c7da; font-size: 0.97rem; line-height: 1.55; margin: 0 0 18px; }
+.saida-demo { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 16px; margin: 0 0 20px; border-radius: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
+.sd-col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.sd-rot { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 2px; }
+.sd-chip { padding: 5px 12px; border-radius: 8px; font-weight: 700; font-size: 0.92rem; }
+.sd-e { background: rgba(251,113,133,0.12); color: #fda4af; border: 1px solid rgba(251,113,133,0.35); }
+.sd-ok { background: rgba(74,222,128,0.14); color: #86efac; border: 1px solid rgba(74,222,128,0.45); padding: 9px 16px; font-size: 1rem; }
+.sd-nota { font-size: 0.78rem; color: #fda4af; margin-top: 2px; }
+.sd-nota-ok { color: #86efac; }
+.sd-seta { font-size: 1.6rem; color: var(--accent); }
+.saida-cta { display: block; width: 100%; min-height: 56px; border: 0; border-radius: 14px; cursor: pointer; font: inherit; font-size: 1.08rem; font-weight: 800; color: #031018; background: linear-gradient(135deg, #22d3ee, #00b4d8); box-shadow: 0 10px 30px rgba(0,180,216,0.35); transition: transform .15s, box-shadow .15s; }
+.saida-cta:hover { transform: translateY(-1px); box-shadow: 0 14px 34px rgba(0,180,216,0.45); }
+.saida-cta:focus-visible, .saida-minha:focus-visible, .saida-nao:focus-visible, .saida-x:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.saida-minha { display: block; width: 100%; margin-top: 10px; padding: 10px; background: none; border: 1px solid rgba(0,180,216,0.35); border-radius: 12px; color: #d6e6f5; font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+.saida-minha:hover { border-color: var(--accent); color: #fff; }
+.saida-conf { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 16px; margin: 16px 0 6px; padding: 0; font-size: 0.82rem; color: var(--muted); }
+.saida-conf li::before { content: "✓ "; color: #4ade80; font-weight: 700; }
+.saida-nao { background: none; border: 0; color: #7f8ea3; font: inherit; font-size: 0.85rem; cursor: pointer; padding: 6px 10px; text-decoration: underline; text-underline-offset: 3px; }
+.saida-x { position: absolute; top: 10px; right: 12px; background: none; border: 0; color: var(--muted); font-size: 1.6rem; cursor: pointer; line-height: 1; padding: 6px 10px; border-radius: 8px; }
+.saida-x:hover { color: #fff; background: rgba(255,255,255,0.06); }
+@media (prefers-reduced-motion: reduce) { .saida:not([hidden]) { animation: none; } }
 .cases-setor { justify-content: center; margin: -8px 0 18px; }
 .rx-ponte-mini { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; margin: 14px 0 4px; padding: 14px 18px; border-radius: 14px; border: 1px solid rgba(37,211,102,0.35); background: linear-gradient(120deg, rgba(0,180,216,0.10), rgba(37,211,102,0.08)); color: var(--text-2); }
 .rx-ponte-mini strong { color: #e8f4ff; }
@@ -1013,11 +1035,29 @@ footer { border-top: 1px solid rgba(255,255,255,0.06); padding: 30px 0 90px; tex
   <a class="bm-diag" href="#contato" data-cta="barra_diagnostico">Diagnóstico grátis</a>
 </div>
 
-<div class="saida" id="saida" role="dialog" aria-labelledby="saidaT" hidden>
+<div class="saida-fundo" id="saidaFundo" hidden></div>
+<div class="saida" id="saida" role="dialog" aria-modal="true" aria-labelledby="saidaT" aria-describedby="saidaD" hidden>
   <button type="button" class="saida-x" id="saidaX" aria-label="Fechar">×</button>
-  <strong id="saidaT">Antes de sair: veja seus dados em 30 segundos</strong>
-  <p>Teste o Raio-X com uma planilha sua (ela não sai do seu computador) ou faça o diagnóstico grátis de 1 minuto.</p>
-  <div class="saida-btns"><a class="btn btn-primary" href="#raiox" data-cta="saida_raiox">🔬 Testar o Raio-X</a><a class="btn btn-ghost" href="#contato" data-cta="saida_diagnostico">Diagnóstico grátis</a></div>
+  <span class="saida-selo">🔬 Raio-X dos seus dados · grátis</span>
+  <strong id="saidaT">Sua planilha pode estar somando errado</strong>
+  <p id="saidaD">O mesmo produto escrito de três jeitos vira três produtos no ranking. O Raio-X encontra isso em segundos e corrige os totais.</p>
+  <div class="saida-demo" aria-hidden="true">
+    <div class="sd-col">
+      <span class="sd-rot">Na sua base</span>
+      <span class="sd-chip sd-e">Cadeira</span><span class="sd-chip sd-e">Cadeiras</span><span class="sd-chip sd-e">Kadeira</span>
+      <span class="sd-nota">3 produtos diferentes</span>
+    </div>
+    <span class="sd-seta">→</span>
+    <div class="sd-col">
+      <span class="sd-rot">Depois do Raio-X</span>
+      <span class="sd-chip sd-ok">Cadeira ✓</span>
+      <span class="sd-nota sd-nota-ok">1 produto, total correto</span>
+    </div>
+  </div>
+  <button type="button" class="saida-cta" id="saidaExemplo" data-cta="saida_raiox_exemplo">Ver o Raio-X agora, com um exemplo →</button>
+  <button type="button" class="saida-minha" id="saidaMinha" data-cta="saida_raiox_planilha">ou analisar minha planilha (Excel ou CSV)</button>
+  <ul class="saida-conf"><li>Sem cadastro</li><li>A planilha não sai do seu computador</li><li>Resultado na hora</li></ul>
+  <button type="button" class="saida-nao" id="saidaNao">Agora não</button>
 </div>
 
 <a class="promo" href="https://rodrigoaiosa.github.io/promocao_curso_online/" target="_blank" rel="noopener">🔥 Promoção Treinamento Online</a>
@@ -1884,23 +1924,48 @@ window.diagIniciar = ({ dor, origem, resumo } = {}) => {
   }
   addEventListener("scroll", atualiza, { passive: true }); atualiza();
 })();
-/* ── aviso de saída leve, só no computador e uma vez por visita ── */
+/* ── aviso de saída, só no computador e uma vez por visita: leva direto ao Raio-X ── */
 (() => {
-  const box = $("#saida"); if (!box || !matchMedia("(hover: hover) and (pointer: fine) and (min-width: 900px)").matches) return;
+  const box = $("#saida"), fundo = $("#saidaFundo");
+  if (!box || !matchMedia("(hover: hover) and (pointer: fine) and (min-width: 900px)").matches) return;
   const inicio = Date.now();
-  let visto = false; try { visto = sessionStorage.getItem("sky_saida") === "1"; } catch (_) {}
-  const fechar = () => { box.hidden = true; };
+  let visto = false, antes = null; try { visto = sessionStorage.getItem("sky_saida") === "1"; } catch (_) {}
+  const fechar = (motivo) => {
+    if (box.hidden) return;
+    box.hidden = true; fundo.hidden = true;
+    if (motivo) track("saida_fechar", { motivo });
+    if (antes && antes.focus && motivo) antes.focus();
+  };
   document.addEventListener("mouseout", e => {
     if (visto || e.relatedTarget || e.clientY > 0 || Date.now() - inicio < 8000) return;
     if (diagEnviado || diagPasso > 0 || !$("#rxPainel").hidden) return; // já está no diagnóstico ou usando o Raio-X
     visto = true; try { sessionStorage.setItem("sky_saida", "1"); } catch (_) {}
-    box.hidden = false; track("saida_aviso");
-    const y0 = scrollY; const rola = () => { if (Math.abs(scrollY - y0) > 300) { fechar(); removeEventListener("scroll", rola); } };
-    addEventListener("scroll", rola, { passive: true });
+    antes = document.activeElement;
+    fundo.hidden = false; box.hidden = false; track("saida_aviso");
+    $("#saidaExemplo").focus({ preventScroll: true });
   });
-  $("#saidaX").addEventListener("click", () => { fechar(); track("saida_fechar"); });
-  box.addEventListener("click", e => { if (e.target.closest("a")) fechar(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) fechar(); });
+  // ação principal: o exemplo mostra o resultado na hora, sem a pessoa precisar achar um arquivo
+  $("#saidaExemplo").addEventListener("click", () => {
+    fechar(); track("saida_raiox", { via: "exemplo" });
+    const b = document.querySelector('[data-rx="exemplo"]'); if (b) b.click(); else location.hash = "#raiox";
+  });
+  $("#saidaMinha").addEventListener("click", () => {
+    fechar(); track("saida_raiox", { via: "planilha" });
+    $("#raiox").scrollIntoView({ behavior: "smooth", block: "start" });
+    const f = $("#rxArquivo"); if (f) f.click();
+  });
+  $("#saidaX").addEventListener("click", () => fechar("x"));
+  $("#saidaNao").addEventListener("click", () => fechar("agora_nao"));
+  fundo.addEventListener("click", () => fechar("fundo"));
+  document.addEventListener("keydown", e => {
+    if (box.hidden) return;
+    if (e.key === "Escape") return fechar("esc");
+    if (e.key === "Tab") { // mantém o foco dentro do aviso
+      const f = [...box.querySelectorAll("button")], a = f[0], z = f.at(-1);
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+  });
 })();
 
 let toqueX = null;
