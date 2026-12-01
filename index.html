@@ -704,32 +704,38 @@ footer { border-top: 1px solid rgba(255,255,255,0.06); padding: 30px 0 90px; tex
   body.barra-on footer { padding-bottom: 90px; }
 }
 .saida-fundo { position: fixed; inset: 0; z-index: 9999; background: rgba(2,6,14,0.66); backdrop-filter: blur(3px); }
-.saida { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 10000; width: min(500px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; padding: 30px 30px 18px; border-radius: 20px; background: linear-gradient(180deg, #0f1d33, #0a1426); border: 1px solid rgba(0,180,216,0.5); box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 6px rgba(0,180,216,0.08); text-align: center; }
+.saida { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 10000; width: min(580px, calc(100vw - 32px)); max-height: calc(100vh - 24px); overflow: hidden; padding: 22px 28px 12px; border-radius: 20px; background: linear-gradient(180deg, #0f1d33, #0a1426); border: 1px solid rgba(0,180,216,0.5); box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 6px rgba(0,180,216,0.08); text-align: center; }
 .saida:not([hidden]) { animation: saidaEntra .22s ease-out; }
 @keyframes saidaEntra { from { opacity: 0; transform: translate(-50%, -46%) scale(.97); } }
-.saida-selo { display: inline-block; padding: 5px 12px; border-radius: 99px; background: rgba(0,180,216,0.14); color: var(--accent); font-size: 0.8rem; font-weight: 700; letter-spacing: .3px; margin-bottom: 12px; }
-.saida strong#saidaT { display: block; color: #fff; font-size: 1.5rem; line-height: 1.2; margin: 0 8px 10px; }
-.saida p { color: #b8c7da; font-size: 0.97rem; line-height: 1.55; margin: 0 0 18px; }
-.saida-demo { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 16px; margin: 0 0 20px; border-radius: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
-.sd-col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.sd-rot { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 2px; }
-.sd-chip { padding: 5px 12px; border-radius: 8px; font-weight: 700; font-size: 0.92rem; }
+.saida-selo { display: inline-block; padding: 5px 12px; border-radius: 99px; background: rgba(0,180,216,0.14); color: var(--accent); font-size: 0.8rem; font-weight: 700; letter-spacing: .3px; margin-bottom: 8px; }
+.saida strong#saidaT { display: block; color: #fff; font-size: 1.4rem; line-height: 1.2; margin: 0 24px 6px; }
+.saida p { color: #b8c7da; font-size: 0.93rem; line-height: 1.5; margin: 0 0 14px; }
+.saida-demo { display: grid; grid-template-columns: auto auto auto; justify-content: center; align-items: center; gap: 18px; padding: 12px 16px; margin: 0 0 14px; border-radius: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
+.sd-col { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; }
+.sd-col:first-child { max-width: 340px; }
+.sd-chip { white-space: nowrap; }
+.sd-linha { display: flex; gap: 6px; flex-wrap: nowrap; }
+.sd-rot, .sd-nota { flex-basis: 100%; text-align: center; }
+.sd-rot { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+.sd-chip { padding: 4px 10px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; }
 .sd-e { background: rgba(251,113,133,0.12); color: #fda4af; border: 1px solid rgba(251,113,133,0.35); }
-.sd-ok { background: rgba(74,222,128,0.14); color: #86efac; border: 1px solid rgba(74,222,128,0.45); padding: 9px 16px; font-size: 1rem; }
-.sd-nota { font-size: 0.78rem; color: #fda4af; margin-top: 2px; }
+.sd-ok { background: rgba(74,222,128,0.14); color: #86efac; border: 1px solid rgba(74,222,128,0.45); padding: 6px 14px; font-size: 0.95rem; }
+.sd-nota { font-size: 0.75rem; color: #fda4af; }
 .sd-nota-ok { color: #86efac; }
 .sd-seta { font-size: 1.6rem; color: var(--accent); }
-.saida-cta { display: block; width: 100%; min-height: 56px; border: 0; border-radius: 14px; cursor: pointer; font: inherit; font-size: 1.08rem; font-weight: 800; color: #031018; background: linear-gradient(135deg, #22d3ee, #00b4d8); box-shadow: 0 10px 30px rgba(0,180,216,0.35); transition: transform .15s, box-shadow .15s; }
+.saida-cta { display: block; width: 100%; min-height: 52px; border: 0; border-radius: 14px; cursor: pointer; font: inherit; font-size: 1.08rem; font-weight: 800; color: #031018; background: linear-gradient(135deg, #22d3ee, #00b4d8); box-shadow: 0 10px 30px rgba(0,180,216,0.35); transition: transform .15s, box-shadow .15s; }
 .saida-cta:hover { transform: translateY(-1px); box-shadow: 0 14px 34px rgba(0,180,216,0.45); }
 .saida-cta:focus-visible, .saida-minha:focus-visible, .saida-nao:focus-visible, .saida-x:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.saida-minha { display: block; width: 100%; margin-top: 10px; padding: 10px; background: none; border: 1px solid rgba(0,180,216,0.35); border-radius: 12px; color: #d6e6f5; font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+.saida-minha { display: block; width: 100%; margin-top: 8px; padding: 9px; background: none; border: 1px solid rgba(0,180,216,0.35); border-radius: 12px; color: #d6e6f5; font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
 .saida-minha:hover { border-color: var(--accent); color: #fff; }
-.saida-conf { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 16px; margin: 16px 0 6px; padding: 0; font-size: 0.82rem; color: var(--muted); }
+.saida-conf { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 14px; margin: 12px 0 2px; padding: 0; font-size: 0.8rem; color: var(--muted); }
 .saida-conf li::before { content: "✓ "; color: #4ade80; font-weight: 700; }
 .saida-nao { background: none; border: 0; color: #7f8ea3; font: inherit; font-size: 0.85rem; cursor: pointer; padding: 6px 10px; text-decoration: underline; text-underline-offset: 3px; }
 .saida-x { position: absolute; top: 10px; right: 12px; background: none; border: 0; color: var(--muted); font-size: 1.6rem; cursor: pointer; line-height: 1; padding: 6px 10px; border-radius: 8px; }
 .saida-x:hover { color: #fff; background: rgba(255,255,255,0.06); }
 @media (prefers-reduced-motion: reduce) { .saida:not([hidden]) { animation: none; } }
+@media (max-height: 600px) { .saida p { display: none; } .saida strong#saidaT { margin-bottom: 10px; } }
+@media (max-height: 500px) { .saida-demo, .saida-conf { display: none; } }
 .cases-setor { justify-content: center; margin: -8px 0 18px; }
 .rx-ponte-mini { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; margin: 14px 0 4px; padding: 14px 18px; border-radius: 14px; border: 1px solid rgba(37,211,102,0.35); background: linear-gradient(120deg, rgba(0,180,216,0.10), rgba(37,211,102,0.08)); color: var(--text-2); }
 .rx-ponte-mini strong { color: #e8f4ff; }
@@ -1044,7 +1050,7 @@ footer { border-top: 1px solid rgba(255,255,255,0.06); padding: 30px 0 90px; tex
   <div class="saida-demo" aria-hidden="true">
     <div class="sd-col">
       <span class="sd-rot">Na sua base</span>
-      <span class="sd-chip sd-e">Cadeira</span><span class="sd-chip sd-e">Cadeiras</span><span class="sd-chip sd-e">Kadeira</span>
+      <span class="sd-linha"><span class="sd-chip sd-e">Cadeira</span><span class="sd-chip sd-e">Cadeiras</span><span class="sd-chip sd-e">Kadeira</span></span>
       <span class="sd-nota">3 produtos diferentes</span>
     </div>
     <span class="sd-seta">→</span>
