@@ -588,6 +588,24 @@ footer { border-top: 1px solid rgba(255,255,255,0.06); padding: 30px 0 90px; tex
 .vs-tela { background: var(--bg-2); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
 .vs-login { display: flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; font-size: .86rem; color: var(--text-2); padding: 8px 12px; border-radius: 10px; background: rgba(0,180,216,0.08); border: 1px solid rgba(0,180,216,0.2); margin-bottom: 12px; }
 .vs-login b { color: #e8f4ff; } .vs-conta { margin-left: auto; font-size: .78rem; color: var(--accent); font-weight: 600; }
+.vs-sair { background: none; border: 1px solid rgba(0,180,216,0.35); color: #e8f4ff; border-radius: 8px; padding: 3px 10px; font: inherit; font-size: .78rem; cursor: pointer; }
+.vs-sair:hover { border-color: var(--accent); }
+.vs-entrar { max-width: 420px; margin: 18px auto 10px; padding: 26px 24px 18px; border-radius: 16px; background: linear-gradient(180deg, #111a2c, #0b1322); border: 1px solid rgba(0,180,216,0.3); display: flex; flex-direction: column; gap: 8px; }
+.vs-entrar-logo { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 1.05rem; color: #e8f4ff; margin-bottom: 4px; }
+.vs-entrar-logo span { font-size: .78rem; color: var(--muted); }
+.vs-entrar h4 { margin: 4px 0 6px; font-size: 1.15rem; color: #fff; }
+.vs-entrar label { font-size: .82rem; color: var(--text-2); font-weight: 600; margin-top: 4px; }
+.vs-entrar input { width: 100%; box-sizing: border-box; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border); background: #070c16; color: #fff; font: inherit; font-size: .95rem; }
+.vs-entrar input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+.vs-entrar > .btn { margin-top: 8px; width: 100%; justify-content: center; }
+.vs-erro { margin: 2px 0 0; font-size: .85rem; color: #fda4af; }
+.vs-dica { margin-top: 12px; padding: 12px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px dashed rgba(0,180,216,0.35); font-size: .82rem; color: var(--text-2); }
+.vs-dica code, .vs-entrar code { color: #e8f4ff; background: rgba(0,180,216,0.14); padding: 1px 6px; border-radius: 6px; font-size: .82rem; }
+.vs-dica ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.vs-dica li button { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; text-align: left; background: none; border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; color: var(--text-2); font: inherit; cursor: pointer; }
+.vs-dica li button:hover { border-color: var(--accent); }
+.vs-dica li button span { font-size: .76rem; color: var(--muted); }
+.vs-demo { margin: 8px 0 0; font-size: .74rem; color: var(--muted); text-align: center; }
 .vs-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
 .vs-kpi { position: relative; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; min-height: 78px; overflow: hidden; }
 .vs-kpi small { display: block; color: var(--muted); font-size: .74rem; margin-bottom: 4px; }
@@ -893,7 +911,7 @@ footer { border-top: 1px solid rgba(255,255,255,0.06); padding: 30px 0 90px; tex
   <div class="wrap">
     <div class="eyebrow">Demonstração interativa</div>
     <h2 class="section-title">🔐 Um painel, três visões</h2>
-    <p class="section-lead">Inspirado no projeto entregue na Pernambucanas: o mesmo painel mostra a cada pessoa só o que ela pode ver, e os dados chegam sozinhos, da origem ao gráfico. Escolha um perfil e veja o painel mudar.</p>
+    <p class="section-lead">Inspirado no projeto entregue na Pernambucanas: o mesmo painel mostra a cada pessoa só o que ela pode ver, e os dados chegam sozinhos, da origem ao gráfico. Entre com um dos usuários de exemplo (a senha de todos é 123) e veja o painel mudar.</p>
     <div class="vs" id="vs"></div>
     <div class="cta-faixa reveal">
       <div><strong>Quer isso na sua empresa?</strong><span>Um painel único, com acesso por perfil e dados atualizados sozinhos. Em 1 minuto você vê a solução indicada e um case do seu setor.</span></div>
@@ -2063,6 +2081,6 @@ atualizarNav();
 $("#year").textContent = new Date().getFullYear();
 </script>
 <script src="assets/raiox.js?v=20" defer></script>
-<script src="assets/visoes.js?v=2" defer></script>
+<script src="assets/visoes.js?v=3" defer></script>
 </body>
 </html>

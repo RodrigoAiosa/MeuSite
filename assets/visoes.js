@@ -38,7 +38,11 @@
     { id: "motivos", tipo: "graf", rot: "Reclamações por motivo", ver: ["dir", "ger", "sup"] },
   ];
   const DONO = { dir: "Diretoria", ger: "Gerência", sup: "Supervisão" };
-  let perfil = "dir", mostrarBloqueios = true, rodada = 0;
+  // login de demonstração: usuários fictícios, mesma senha para todos; nada é enviado, tudo roda no navegador
+  const USUARIOS = { "diretoria": "dir", "gerencia.sudeste": "ger", "supervisao.campinas": "sup" };
+  const USUARIO_DE = { dir: "diretoria", ger: "gerencia.sudeste", sup: "supervisao.campinas" };
+  const SENHA_DEMO = "123";
+  let perfil = "dir", mostrarBloqueios = true, rodada = 0, logado = false;
 
   // série de 12 meses determinística por perfil (com variação a cada atualização)
   function serie(p) {
@@ -85,11 +89,48 @@
     if (id === "dre") return gDre();
     if (id === "motivos") return gMotivos(P.rec);
   }
+  function telaLogin(erro) {
+    const u = USUARIO_DE[perfil];
+    raiz.querySelector("#vsLogin").innerHTML = `<span class="vs-cadeado">🔐</span> Ninguém conectado · entre com um dos usuários de exemplo`;
+    raiz.querySelector("#vsPainel").innerHTML = `
+      <div class="vs-entrar" role="group" aria-labelledby="vsEntrarT">
+        <div class="vs-entrar-logo">📊 <b>Painel Comercial</b><span>Varejo Exemplo S.A.</span></div>
+        <h4 id="vsEntrarT">Entrar no painel</h4>
+        <label for="vsUser">Usuário</label>
+        <input id="vsUser" type="text" value="${u}" autocomplete="off" autocapitalize="none" spellcheck="false" list="vsUsers">
+        <datalist id="vsUsers">${Object.keys(USUARIOS).map(k => `<option value="${k}">`).join("")}</datalist>
+        <label for="vsSenha">Senha</label>
+        <input id="vsSenha" type="password" autocomplete="off" placeholder="digite 123" inputmode="numeric">
+        <p class="vs-erro" id="vsErro" role="alert"${erro ? "" : " hidden"}>${erro || ""}</p>
+        <button type="button" class="btn btn-primary" id="vsEntrar">Entrar</button>
+        <div class="vs-dica"><b>Usuários de exemplo</b> (senha de todos: <code>123</code>)
+          <ul>${Object.entries(USUARIOS).map(([k, p]) => `<li><button type="button" data-vs-usuario="${k}"><code>${k}</code><span>${PERFIS[p].nome} · ${PERFIS[p].escopo}</span></button></li>`).join("")}</ul>
+        </div>
+        <p class="vs-demo">Demonstração: nenhum dado sai do seu navegador e não é uma conta real.</p>
+      </div>`;
+    raiz.querySelectorAll("[data-vs-perfil]").forEach(b => { const on = b.dataset.vsPerfil === perfil; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    raiz.querySelector("#vsMostraBox").hidden = true;
+  }
+  function entrar() {
+    const user = (raiz.querySelector("#vsUser").value || "").trim().toLowerCase(), senha = raiz.querySelector("#vsSenha").value;
+    const p = USUARIOS[user];
+    if (!p) { evento("visoes_login_erro", { motivo: "usuario" }); telaLogin("Usuário não encontrado. Use um dos usuários de exemplo abaixo."); return; }
+    if (senha !== SENHA_DEMO) {
+      perfil = p; evento("visoes_login_erro", { motivo: "senha" });
+      telaLogin("Senha incorreta. Nesta demonstração, a senha é 123.");
+      const s2 = raiz.querySelector("#vsSenha"); s2.focus(); return;
+    }
+    perfil = p; logado = true; evento("visoes_login", { perfil });
+    raiz.querySelector("#vsMostraBox").hidden = false;
+    render(true);
+  }
+  function sair() { logado = false; evento("visoes_sair", { perfil }); telaLogin(); const s2 = raiz.querySelector("#vsSenha"); if (s2) s2.focus({ preventScroll: true }); }
   function render(animar) {
+    if (!logado) return telaLogin();
     const P = PERFIS[perfil];
     const vis = BLOCOS.filter(b => b.ver.includes(perfil)).length;
     raiz.querySelectorAll("[data-vs-perfil]").forEach(b => { const on = b.dataset.vsPerfil === perfil; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
-    raiz.querySelector("#vsLogin").innerHTML = `<span class="vs-cadeado">🔐</span> Logado como <b>${P.nome}</b> · escopo: <b>${P.escopo}</b><span class="vs-conta">vê ${vis} de ${BLOCOS.length} blocos</span>`;
+    raiz.querySelector("#vsLogin").innerHTML = `<span class="vs-cadeado">🔐</span> Logado como <b>${P.nome}</b> · escopo: <b>${P.escopo}</b><span class="vs-conta">vê ${vis} de ${BLOCOS.length} blocos</span><button type="button" class="vs-sair" id="vsSair">Sair</button>`;
     const blocoHtml = b => {
       const ok = b.ver.includes(perfil);
       if (!ok && !mostrarBloqueios) return "";
@@ -118,7 +159,7 @@
     const log = raiz.querySelector("#vsLog");
     log.insertAdjacentHTML("afterbegin", `<li><time>${hora()}</time> ${arq} arquivos lidos · ${nf(linhas)} linhas tratadas · 0 erros · painel atualizado${manual ? " (manual)" : ""}</li>`);
     while (log.children.length > 4) log.lastElementChild.remove();
-    render(false);
+    if (logado) render(false);
     raiz.querySelectorAll(".vs-kpi:not(.vs-bloq) b").forEach(b => { b.classList.remove("vs-pisca"); void b.offsetWidth; b.classList.add("vs-pisca"); });
     raiz.querySelector("#vsUlt").textContent = hora();
     setTimeout(() => nos.forEach(n => n.classList.remove("ativo")), 900);
@@ -188,13 +229,13 @@
   raiz.innerHTML = `
     <div class="vs-grade">
       <div class="vs-col">
-        <div class="vs-perfis" role="group" aria-label="Entrar como">
+        <div class="vs-perfis" role="group" aria-label="Escolher o usuário de exemplo">
           ${Object.entries(PERFIS).map(([k, P]) => `<button type="button" data-vs-perfil="${k}" aria-pressed="false"><span>${P.ico}</span><b>${P.nome}</b><small>${P.escopo}</small></button>`).join("")}
         </div>
         <div class="vs-tela">
           <div class="vs-login" id="vsLogin"></div>
           <div id="vsPainel" aria-live="polite"></div>
-          <label class="vs-toggle"><input type="checkbox" id="vsMostra" checked> Mostrar os blocos bloqueados (desmarque para ver como o usuário enxerga: eles somem)</label>
+          <label class="vs-toggle" id="vsMostraBox"><input type="checkbox" id="vsMostra" checked> Mostrar os blocos bloqueados (desmarque para ver como o usuário enxerga: eles somem)</label>
         </div>
       </div>
       <aside class="vs-trilha" aria-label="Caminho dos dados">
@@ -231,12 +272,20 @@
   /* ── eventos ── */
   raiz.addEventListener("click", e => {
     const p = e.target.closest("[data-vs-perfil]");
-    if (p && p.dataset.vsPerfil !== perfil) { perfil = p.dataset.vsPerfil; render(true); evento("visoes_perfil", { perfil }); }
+    if (p && (logado || p.dataset.vsPerfil !== perfil)) { // trocar de perfil = sair e entrar com outro usuário
+      perfil = p.dataset.vsPerfil; logado = false; telaLogin(); evento("visoes_perfil", { perfil });
+      const s2 = raiz.querySelector("#vsSenha"); if (s2) s2.focus({ preventScroll: true });
+    }
+    const u = e.target.closest("[data-vs-usuario]");
+    if (u) { perfil = USUARIOS[u.dataset.vsUsuario]; telaLogin(); raiz.querySelector("#vsSenha").focus({ preventScroll: true }); }
+    if (e.target.closest("#vsEntrar")) entrar();
+    if (e.target.closest("#vsSair")) sair();
     const c = e.target.closest("[data-ad-case]");
     if (c) { caseAtual = c.dataset.adCase; renderAD(); evento("antes_depois", { case: caseAtual }); }
     if (e.target.closest("#vsAgora")) atualizar(true);
     if (e.target.closest('[data-vs="cta"]')) { evento("visoes_cta"); if (typeof window.diagIniciar === "function") window.diagIniciar({ dor: "dashboards", origem: "tres-visoes" }); else location.hash = "#contato"; }
   });
+  raiz.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.closest("#vsUser, #vsSenha")) { e.preventDefault(); entrar(); } });
   raiz.querySelector("#vsMostra").addEventListener("change", e => { mostrarBloqueios = e.target.checked; render(true); });
   raiz.querySelector("#adRange").addEventListener("input", e => posicao(+e.target.value));
   // arrastar direto na imagem (mouse e toque)
