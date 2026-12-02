@@ -68,8 +68,9 @@ module.exports = async function handler(req, res) {
       body: JSON.stringify({ p }),
     });
     if (!r.ok) { console.error("lead", r.status, (await r.text()).slice(0, 300)); return res.status(502).end(); }
-    // só avisa leads gravados de verdade, e só quando o prazo não é urgente
-    if (!ehUrgente(p.prazo)) await avisarPorEmail(p);
+    // só avisa leads novos (não o reenvio do mesmo contato em 2 minutos) e só quando o prazo não é urgente
+    let novo = true; try { const j = await r.json(); if (j && j.novo === false) novo = false; } catch (_) {}
+    if (novo && !ehUrgente(p.prazo)) await avisarPorEmail(p);
     return res.status(204).end();
   } catch (e) {
     console.error("lead", e.message);
