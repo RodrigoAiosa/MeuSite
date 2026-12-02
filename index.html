@@ -1786,7 +1786,7 @@ function diagEnviarLead(lead) {
       sessao_id, visitante_id, nome: lead.nome, empresa: lead.empresa, contato: lead.contato, link_acao: dados.acao_url,
       setor: dados.setor, dor: dados.dor, equipe: dados.equipe, prazo: dados.prazo, horas_semana: dados.horas_semana,
       preferencia: dados.preferencia, solucao: dados.solucao, case_nome: dados.case, destino: lead.destino,
-      pagina: location.pathname + location.search, enviado_make: true }) }).catch(() => {});
+      raiox: diagRaiox || undefined, pagina: location.pathname + location.search, enviado_make: true }) }).catch(() => {});
   } catch (_) {}
 }
 document.addEventListener("click", e => { const c = e.target.closest("[data-cta]"); if (c) track("cta_" + c.dataset.cta); });
