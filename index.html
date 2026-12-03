@@ -147,6 +147,12 @@ section { padding: 88px 0; border-top: 1px solid rgba(255,255,255,0.04); }
 .btn-primary:hover { background: var(--accent-2); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,180,216,0.25); }
 .btn-ghost { background: transparent; color: var(--accent); border-color: rgba(0,180,216,0.4); }
 .btn-ghost:hover { background: rgba(0,180,216,0.08); border-color: var(--accent); }
+.baixar-apres { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin: 28px 0 8px; border-color: rgba(0,180,216,0.35); }
+.baixar-apres .baixar-txt { flex: 1 1 320px; }
+.baixar-apres h3 { margin: 0 0 6px; }
+.baixar-apres p { margin: 0; color: var(--text-2); }
+.baixar-apres .btns { justify-content: flex-start; }
+.baixar-apres small { font-weight: 400; opacity: .75; }
 
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 64px; }
 .stat { position: relative; height: 168px; border-radius: 18px; overflow: hidden; }
@@ -950,6 +956,16 @@ footer { border-top: 1px solid rgba(255,255,255,0.06); padding: 30px 0 90px; tex
       <div class="card lined reveal"><h3>🗄️ Gerenciamento de Dados</h3><p>Estruturação de bancos de dados SQL Server e fluxos de ETL eficientes para alta performance.</p></div>
       <div class="card lined reveal"><h3>📊 Business Intelligence (BI)</h3><p>Criação de ecossistemas de dados robustos utilizando Power BI, Linguagem M e DAX.</p></div>
       <div class="card lined reveal"><h3>🎯 Minha Abordagem</h3><p>Foco total na solução da dor do cliente, visando agilidade e a geração de valor imediato.</p></div>
+    </div>
+    <div class="baixar-apres card reveal">
+      <div class="baixar-txt">
+        <h3>📥 Apresentação comercial</h3>
+        <p>Soluções, forma de trabalho e cases de sucesso da Sky Data Solution em 16 slides, para ler com calma ou compartilhar com a sua equipe.</p>
+      </div>
+      <div class="btns">
+        <a class="btn btn-primary" href="assets/apresentacao/Sky_Data_Solution_Apresentacao_Comercial.pdf" download data-cta="apresentacao_pdf">Baixar em PDF <small>(2,3 MB)</small></a>
+        <a class="btn btn-ghost" href="assets/apresentacao/Sky_Data_Solution_Apresentacao_Comercial.pptx" download data-cta="apresentacao_pptx">PowerPoint <small>(3 MB)</small></a>
+      </div>
     </div>
     <div class="clients reveal">
       <h3>Clientes em destaque</h3>
