@@ -79,6 +79,20 @@
       for (const k of ["SMask", "Mask"]) { const v = d.get(N(k)); if (v instanceof PDFRef) mascaras.add(v.toString()); }
     }
 
+    // diagnóstico: quanto do arquivo é fonte embutida e quais fontes são completas (sem subconjunto)
+    const fontes = { bytes: 0, nomes: [] };
+    for (const [, obj] of objetos) {
+      if (!(obj instanceof PDFDict) || nome(obj.get(N("Type"))) !== "FontDescriptor") continue;
+      for (const k of ["FontFile", "FontFile2", "FontFile3"]) {
+        const ff = obj.lookup(N(k));
+        if (ff instanceof PDFRawStream) {
+          fontes.bytes += ff.contents.length;
+          const fn = nome(obj.get(N("FontName"))) || "";
+          if (ff.contents.length > 150000) fontes.nomes.push(fn.replace(/^[A-Z]{6}\+/, "").replace(/#20/g, " "));
+        }
+      }
+    }
+    const pularam = { formato: 0, bytes: 0 };
     const imagens = objetos.filter(([ref, obj]) => obj instanceof PDFRawStream && nome(obj.dict.get(N("Subtype"))) === "Image" && !mascaras.has(ref.toString()));
     let trocadas = 0;
     for (let i = 0; i < imagens.length; i++) {
@@ -94,9 +108,10 @@
         let cs = d.lookup(N("ColorSpace")), comps = 0;
         if (cs instanceof PDFArray && nome(cs.lookup(0)) === "ICCBased") { const icc = cs.lookup(1); comps = icc && icc.dict ? num(icc.dict.lookup(N("N"))) : 0; }
         else if (nome(cs) === "DeviceRGB") comps = 3; else if (nome(cs) === "DeviceGray") comps = 1;
-        if (comps !== 3 && comps !== 1) continue;
+        const pular = () => { if (obj.contents.length > 100000) { pularam.formato++; pularam.bytes += obj.contents.length; } };
+        if (comps !== 3 && comps !== 1) { pular(); continue; }
         // filtros: JPEG (DCTDecode) ou sem perda (Flate, LZW, ASCII85…), sem parâmetros extras
-        if (d.get(N("DecodeParms")) || d.get(N("DP"))) continue;
+        if (d.get(N("DecodeParms")) || d.get(N("DP"))) { pular(); continue; }
         const fl = d.lookup(N("Filter"));
         const filtros = fl instanceof PDFArray ? fl.asArray().map(x => nome(x)) : fl ? [nome(fl)] : [];
         const SEM_PERDA = ["FlateDecode", "LZWDecode", "ASCII85Decode", "ASCIIHexDecode", "RunLengthDecode"];
@@ -120,7 +135,7 @@
             rgba[o + 3] = 255;
           }
           fonte = await createImageBitmap(new ImageData(rgba, w, h));
-        } else continue;
+        } else { pular(); continue; }
 
         const fator = Math.min(1, nivel.maxLado / Math.max(w, h));
         const nw = Math.max(1, Math.round(w * fator)), nh = Math.max(1, Math.round(h * fator));
@@ -135,7 +150,7 @@
       } catch (_) { /* imagem que o navegador não lê: fica como está */ }
     }
     progresso("Montando o PDF reduzido…"); await pausa();
-    return { bytes: await doc.save({ useObjectStreams: true }), imagens: imagens.length, trocadas, paginas: doc.getPageCount() };
+    return { bytes: await doc.save({ useObjectStreams: true }), imagens: imagens.length, trocadas, fontes, pularam, paginas: doc.getPageCount() };
   }
 
   /* ── nível "máxima": cada página vira uma imagem JPEG ── */
@@ -186,15 +201,19 @@
         if (e && e.name === "PasswordException") throw new Error("Este PDF pede senha para abrir. Remova a senha e tente de novo.");
         throw e;
       }
-      const ganhou = r.bytes.length < original.length;
+      const ganhou = r.bytes.length < original.length * 0.99; // menos de 1% não conta como redução
       const final = ganhou ? r.bytes : original;
       const pct = Math.round((1 - final.length / original.length) * 100);
       if (urlAtual) URL.revokeObjectURL(urlAtual);
       urlAtual = URL.createObjectURL(new Blob([final], { type: "application/pdf" }));
       const nomeSaida = arquivo.name.replace(/\.pdf$/i, "") + (ganhou ? "-reduzido" : "") + ".pdf";
       const outros = Object.keys(NIVEIS).filter(k => k !== chave);
+      const pesoFontes = r.fontes && r.fontes.bytes > original.length * 0.4;
       const dica = !ganhou
-        ? (chave === "maxima" ? "Este PDF já está bem otimizado: nenhum nível conseguiu deixá-lo menor." : "Este PDF quase não tem imagens para comprimir. Se ele for escaneado, tente o nível Máxima.")
+        ? (chave === "maxima" ? "Este PDF já está bem otimizado: nenhum nível conseguiu deixá-lo menor."
+          : pesoFontes ? `${tam(r.fontes.bytes)} dos ${tam(original.length)} deste PDF são fontes embutidas${r.fontes.nomes.length ? " completas (" + [...new Set(r.fontes.nomes)].slice(0, 4).join(", ") + ")" : ""}. O redutor não mexe nas fontes, para não estragar o texto. Gere o PDF de novo pelo Word em Arquivo › Salvar como › PDF, com "Tamanho mínimo" e sem a opção "Compatível com ISO 19005-1 (PDF/A)". Isso costuma incluir só as letras usadas e deixa o arquivo bem menor. O nível Máxima também reduz, mas o texto vira imagem.`
+          : r.pularam && r.pularam.formato ? "As imagens deste PDF estão num formato que o redutor ainda não processa (por exemplo, CMYK ou JPEG 2000). Tente o nível Máxima."
+          : "Este PDF quase não tem imagens para comprimir. Se ele for escaneado, tente o nível Máxima.")
         : chave === "maxima" ? "No nível Máxima o texto vira imagem e não dá mais para selecionar ou copiar."
         : r.trocadas === 0 ? "O ganho veio da reorganização do arquivo; não havia imagens grandes para comprimir." : "O texto continua selecionável. As imagens foram comprimidas.";
       res.innerHTML = `
