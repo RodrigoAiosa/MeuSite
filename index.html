@@ -1143,8 +1143,8 @@ footer { border-top: 1px solid rgba(255,255,255,0.06); padding: 30px 0 90px; tex
       <span class="sd-nota sd-nota-ok">1 produto, total correto</span>
     </div>
   </div>
-  <button type="button" class="saida-cta" id="saidaExemplo" data-cta="saida_raiox_exemplo">Ver o Raio-X agora, com um exemplo →</button>
-  <button type="button" class="saida-minha" id="saidaMinha" data-cta="saida_raiox_planilha">ou analisar minha planilha (Excel ou CSV)</button>
+  <button type="button" class="saida-cta" id="saidaMinha" data-cta="saida_raiox_planilha">📂 Analisar minha planilha (Excel ou CSV) →</button>
+  <button type="button" class="saida-minha" id="saidaExemplo" data-cta="saida_raiox_exemplo">ou ver o Raio-X com uma planilha de exemplo</button>
   <ul class="saida-conf"><li>Sem cadastro</li><li>A planilha não sai do seu computador</li><li>Resultado na hora</li></ul>
   <button type="button" class="saida-nao" id="saidaNao">Agora não</button>
 </div>
@@ -2031,13 +2031,14 @@ window.diagIniciar = ({ dor, origem, resumo } = {}) => {
     visto = true; try { sessionStorage.setItem("sky_saida", "1"); } catch (_) {}
     antes = document.activeElement;
     fundo.hidden = false; box.hidden = false; track("saida_aviso");
-    $("#saidaExemplo").focus({ preventScroll: true });
+    $("#saidaMinha").focus({ preventScroll: true });
   });
-  // ação principal: o exemplo mostra o resultado na hora, sem a pessoa precisar achar um arquivo
+  // ação secundária: o exemplo mostra o resultado na hora, sem a pessoa precisar achar um arquivo
   $("#saidaExemplo").addEventListener("click", () => {
     fechar(); track("saida_raiox", { via: "exemplo" });
     const b = document.querySelector('[data-rx="exemplo"]'); if (b) b.click(); else location.hash = "#raiox";
   });
+  // ação principal: abre a escolha de arquivo para analisar a planilha da própria pessoa
   $("#saidaMinha").addEventListener("click", () => {
     fechar(); track("saida_raiox", { via: "planilha" });
     $("#raiox").scrollIntoView({ behavior: "smooth", block: "start" });
