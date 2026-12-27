@@ -8,7 +8,7 @@
       "date": "2026-01-29",
       "title": "🚗 Contagem de veículos em tempo real: um projeto prático de visão computacional com Python",
       "text": "Recentemente desenvolvi uma automação que monitora e registra em tempo real a quantidade de carros passando por uma via tudo rodando localmente, com processamento em vídeo ao vivo (webcam, câmera IP ou vídeo gravado).\n\nDetecta, trackeia e conta carros cruzando linhas virtuais na tela tudo ao vivo, com exportação de dados para análise posterior.\n\nProjeto simples, mas poderoso para entender fluxo de tráfego, otimizar vias ou simplesmente brincar com visão computacional.\n\nPor que isso importa?\nAplicações reais vão desde monitoramento de tráfego urbano, análise de fluxo em estacionamentos, suporte a estudos de mobilidade, até automação de relatórios para concessionárias de rodovias ou cidades inteligentes.",
-      "image": "https://media.licdn.com/dms/image/v2/D5605AQHKj124qT0VeA/feedshare-thumbnail_720_1280/B56ZwLb66MIUA8-/0/1769718394777?e=1798934400&v=beta&t=bNkQphiqQs5oGNvA4aGQSDT6qcY5LnzId7Mbe_5n-Uk",
+      "image": "assets/linkedin/7422736985196371969.jpg",
       "likes": 111,
       "comments": 14,
       "ordem": 1
@@ -19,7 +19,7 @@
       "date": "2026-01-31",
       "title": "🚗💡 Evoluindo o Sistema de Contagem de Veículos: Agora com Áreas Personalizadas",
       "text": "Recentemente compartilhei um projeto de visão computacional que detecta e conta veículos em tempo real. Hoje trago as novas funcionalidades que elevam a solução a outro nível! 🚀\n\n✨ O que há de novo:\n🎯 Áreas de Monitoramento Personalizadas Agora você pode definir visualmente múltiplas zonas de interesse na tela faixas específicas, cruzamentos, entradas/saídas e nomear cada uma delas. Monitore exatamente o que importa para sua análise.\n\n💾 Persistência Frame-a-Frame em SQL Server Todos os dados de detecção são registrados quadro por quadro em banco de dados corporativo, permitindo:\n\n✅Análises históricas detalhadas\n✅Cruzamento de dados com outras fontes\n✅Relatórios automatizados e dashboards\n✅Rastreabilidade completa do fluxo de tráfego\n\n📊 Aplicações Práticas:\nCidades Inteligentes: monitoramento de tráfego urbano com zonas críticas identificadas\n\nConcessionárias: análise de fluxo em rodovias com áreas de interesse específicas\nEstacionamentos: contagem diferenciada por setor/andar\nEstudos de Mobilidade: dados estruturados para análise estatística avançada",
-      "image": "https://media.licdn.com/dms/image/v2/D5605AQEA_9fFEQZq0g/videocover-low/B56ZwUNyveJEBU-/0/1769865689676?e=1798934400&v=beta&t=zi1kQO2xqkeZ9S1rzXtbZVhauqFtSjE_yy2DFW1ZuBQ",
+      "image": "assets/linkedin/7423354824370470912.jpg",
       "likes": 13,
       "ordem": 2
     },
@@ -29,7 +29,7 @@
       "date": "2026-01-31",
       "title": "Esta atualização marca um avanço significativo na precisão do projeto de monitoramento…",
       "text": "Esta atualização marca um avanço significativo na precisão do projeto de monitoramento viário. A implementação da funcionalidade de marcação de área específica permite que o sistema ignore veículos em trânsito irrelevante e foque exclusivamente no fluxo que cruza o polígono definido pelo usuário.\n\nDestaques da Nova Atualização:\n\n✅Controle Geométrico Personalizado: O usuário agora define a zona de interesse desenhando um polígono de 4 pontos diretamente no primeiro frame do vídeo, garantindo que apenas a área demarcada seja contabilizada.\n\n✅Inteligência de Filtragem: Ao contrário da contagem global, esta atualização utiliza a lógica de zona para filtrar detecções, registrando o ID do veículo apenas quando ele interage com a região delimitada.\n\n✅Interface Interativa: A inclusão de uma ferramenta de seleção via mouse elimina a necessidade de inserir coordenadas manuais no código, tornando o processo intuitivo e rápido.\n\n✅Relatórios Precisos e Acumulativos: Conforme a diretriz de preservação de dados estabelecida em 2026-01-18, cada nova contagem de área é anexada ao histórico existente, permitindo análises temporais de fluxos em pontos específicos da via.\n\n✅Estética Aprimorada: A visualização agora conta com texto em preto sobre fundo cinza claro, garantindo legibilidade máxima mesmo quando o veículo atravessa áreas com variações de luminosidade.",
-      "image": "https://media.licdn.com/dms/image/v2/D5605AQFDzSOQxm6MWQ/videocover-low/B56ZwM1Pv8JIBU-/0/1769741812928?e=1798934400&v=beta&t=XpmR9M4U2N6TsESoZL3cvAFmfT2tSDvU8p7kpyp3q2k",
+      "image": "assets/linkedin/7423296565009653760.jpg",
       "likes": 20,
       "comments": 4,
       "ordem": 3
